@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --primary-color: #5b21b6;
+  /* Purple for Logo/Text */
+  --accent-color: #0d9488;
+  /* Teal for Hero Overlay */
+  --background-color: #ffffff;
+  --surface-color: #f8fafc;
+  --text-color: #1e293b;
+  --text-muted: #64748b;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 4px;
+  /* Less rounded as per screenshot */
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  border: 1px solid #cbd5e1;
+  background-color: transparent;
+  color: var(--text-color);
+}
+
+.btn-outline:hover {
+  background-color: #f1f5f9;
+}
+
+/* Navbar Styles override */
+.navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-links {
+  gap: 40px !important;
+}
+
+.nav-link {
+  color: var(--text-color);
+  font-weight: 600;
+  transition: color 0.3s ease;
+  position: relative;
+  font-size: 0.95rem;
+}
+
+.nav-link.active {
+  color: var(--accent-color);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  /* Adjust spacing */
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-color);
+}
+
+.nav-link:hover {
+  color: var(--accent-color);
+}
+
+/* Hero Section Styles */
+.hero-section {
+  position: relative;
+  height: 85vh;
+  /* Taller hero */
+  background: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+  /* Office/Person working */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* The Diagonal Overlay */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  /* Adjust width of the diagonal part */
+  height: 100%;
+  background: linear-gradient(135deg, #14b8a6 0%, #3b82f6 100%);
+  /* Teal to Blue gradient */
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
+  /* Diagonal cut */
+  z-index: 1;
+  opacity: 0.95;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 16px;
+  color: #334155;
+  text-decoration: none;
+  transition: background 0.2s;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f5f9;
+  color: #2563eb;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  color: white;
+  /* Text in hero overlay is white */
+}
+
+/* Feature Cards Section */
+.features-section {
+  padding: 80px 0;
+  background-color: #f8fafc;
+}
+
+.feature-card {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: var(--accent-color);
+  /* Teal icon */
+}
+
+.feature-card-item:hover {
+  transform: translateY(-10px) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Features Grid Layout */
+.features-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .features-preview {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+  }
+}

@@ -1,0 +1,11 @@
+flask
+flask-cors
+nltk
+spacy
+scikit-learn==1.7.2
+textblob
+pandas
+numpy
+matplotlib
+seaborn
+joblib
